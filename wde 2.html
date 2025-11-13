@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteCart - Premium E-Commerce</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --deal-color: #ef4444;
+            --text: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --background: #0f1419;
+            --card-bg: #1e293b;
+            --border: #334155;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: var(--text);
+            margin-right: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 8px;
+            color: var(--accent);
+        }
+
+        .search-bar {
+            flex-grow: 1;
+            display: flex;
+            margin: 0 20px;
+            max-width: 700px;
+        }
+
+        .search-bar select {
+            background-color: #1e293b;
+            border: none;
+            border-radius: 6px 0 0 6px;
+            padding: 0 15px;
+            color: var(--text);
+            border-right: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .search-bar input {
+            flex-grow: 1;
+            padding: 12px 15px;
+            border: none;
+            font-size: 16px;
+            background-color: #1e293b;
+            color: var(--text);
+        }
+
+        .search-bar button {
+            background-color: var(--accent);
+            border: none;
+            border-radius: 0 6px 6px 0;
+            padding: 0 20px;
+            cursor: pointer;
+            color: white;
+            transition: background-color 0.2s;
+        }
+
+        .search-bar button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-action {
+            margin-left: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+            position: relative;
+        }
+
+        .header-action:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .header-action i {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .header-action span {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .cart-count {
+            background-color: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            position: absolute;
+            top: 5px;
+            right: 5px;
+        }
+
+        .header-bottom {
+            background-color: var(--secondary);
+            padding: 12px 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-right: 25px;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-item i {
+            margin-right: 8px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), 
+                        url('https://images.unsplash.com/photo-1607082350899-7e105aa886ae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            border-radius: 0 0 12px 12px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            margin-left: 50px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--text-secondary);
+        }
+
+        .cta-button {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .cta-button:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Today's Deals Section */
+        .deals-section {
+            padding: 40px 0;
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.05) 100%);
+            border-radius: 12px;
+            margin-bottom: 40px;
+        }
+
+        .deals-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .deals-title {
+            display: flex;
+            align-items: center;
+        }
+
+        .deals-title h2 {
+            font-size: 2.2rem;
+            margin-right: 15px;
+        }
+
+        .deal-timer {
+            background-color: var(--deal-color);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .deal-timer i {
+            margin-right: 8px;
+        }
+
+        .deals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .deal-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .deal-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .deal-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--deal-color);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .deal-image {
+            height: 220px;
+            background-color: #2d3748;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .deal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .deal-card:hover .deal-image img {
+            transform: scale(1.05);
+        }
+
+        .deal-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .deal-title {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            height: 44px;
+            overflow: hidden;
+            line-height: 1.4;
+        }
+
+        .deal-rating {
+            color: var(--warning);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .deal-rating span {
+            color: var(--text-secondary);
+            margin-left: 8px;
+            font-size: 0.9rem;
+        }
+
+        .deal-price {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .current-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--deal-color);
+            margin-right: 10px;
+        }
+
+        .original-price {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            text-decoration: line-through;
+        }
+
+        .discount {
+            background-color: rgba(239, 68, 68, 0.2);
+            color: var(--deal-color);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .deal-progress {
+            margin-bottom: 15px;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            color: var(--text-secondary);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background-color: var(--secondary);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--deal-color);
+            border-radius: 3px;
+        }
+
+        .deal-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn i {
+            margin-right: 6px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+            flex-grow: 1;
+            margin-right: 10px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-deal {
+            background-color: var(--deal-color);
+            color: white;
+            flex-grow: 1;
+            margin-right: 10px;
+        }
+
+        .btn-deal:hover {
+            background-color: #dc2626;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Products Section */
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .view-all {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-image {
+            height: 220px;
+            background-color: #2d3748;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            height: 44px;
+            overflow: hidden;
+            line-height: 1.4;
+        }
+
+        .product-rating {
+            color: var(--warning);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .product-rating span {
+            color: var(--text-secondary);
+            margin-left: 8px;
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+        }
+
+        /* Customer Service Styles */
+        .customer-service {
+            padding: 40px 0;
+        }
+
+        .support-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .support-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .support-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .support-card h3 {
+            margin-bottom: 20px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+        }
+
+        .support-card h3 i {
+            margin-right: 10px;
+        }
+
+        .contact-info {
+            margin-top: 40px;
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .contact-method {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .contact-method:hover {
+            transform: translateY(-3px);
+        }
+
+        .contact-method i {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .faq-section {
+            margin-top: 40px;
+        }
+
+        .faq-item {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .faq-item:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .faq-answer {
+            margin-top: 10px;
+            color: var(--text-secondary);
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            padding: 50px 0 20px;
+            margin-top: 70px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .footer-column a:hover {
+            color: var(--accent);
+        }
+
+        .footer-column a i {
+            margin-right: 8px;
+            width: 20px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Page Navigation */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 20px 0;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+        }
+
+        .breadcrumb a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--accent);
+        }
+
+        .breadcrumb span {
+            margin: 0 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1100px) {
+            .header-top {
+                flex-wrap: wrap;
+            }
+            
+            .search-bar {
+                order: 3;
+                margin-top: 15px;
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero-content {
+                margin-left: 30px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .deals-grid, .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            }
+
+            .deals-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .deal-timer {
+                margin-top: 15px;
+            }
+
+            .support-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-action span {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .deals-grid, .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-methods {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-gem"></i>
+                    EliteCart
+                </div>
+                <div class="search-bar">
+                    <select>
+                        <option>All Categories</option>
+                        <option>Electronics</option>
+                        <option>Fashion</option>
+                        <option>Home & Kitchen</option>
+                        <option>Books</option>
+                    </select>
+                    <input type="text" placeholder="Search for products, brands and more">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="header-actions">
+                    <div class="header-action" onclick="openModal('loginModal')">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Account</span>
+                    </div>
+                    <div class="header-action" onclick="showNotification('Wishlist feature would open here')">
+                        <i class="fas fa-heart"></i>
+                        <span>Wishlist</span>
+                    </div>
+                    <div class="header-action" style="position: relative;" onclick="showPage('cart-page')">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Cart</span>
+                        <div class="cart-count" id="cartCount">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="header-bottom">
+                <ul class="nav-menu">
+                    <li class="nav-item" onclick="showPage('home')"><i class="fas fa-home"></i> Home</li>
+                    <li class="nav-item" onclick="showPage('products')"><i class="fas fa-box"></i> Products</li>
+                    <li class="nav-item" onclick="showPage('deals')"><i class="fas fa-bolt"></i> Today's Deals</li>
+                    <li class="nav-item" onclick="showPage('customer-service')"><i class="fas fa-headset"></i> Customer Service</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Premium Shopping Experience</h1>
+                <p>Discover amazing products at incredible prices. Shop with confidence with our secure payment and fast delivery.</p>
+                <button class="cta-button" onclick="showPage('deals')">Shop Today's Deals</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Today's Deals on Homepage -->
+            <div class="deals-section">
+                <div class="deals-header">
+                    <div class="deals-title">
+                        <h2>Today's Deals</h2>
+                        <div class="deal-timer">
+                            <i class="fas fa-clock"></i>
+                            <span id="dealTimer">23:58:12</span>
+                        </div>
+                    </div>
+                    <a class="view-all" onclick="showPage('deals')">View All</a>
+                </div>
+                <div class="deals-grid" id="homeDeals">
+                    <!-- Today's deals will be dynamically loaded -->
+                </div>
+            </div>
+
+            <h2 class="section-title">
+                Featured Products
+                <a class="view-all" onclick="showPage('products')">View All</a>
+            </h2>
+            <div class="products-grid" id="featuredProducts">
+                <!-- Featured products will be dynamically loaded -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Today's Deals Page -->
+    <div id="deals" class="page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a onclick="showPage('home')">Home</a>
+                <span>></span>
+                <a>Today's Deals</a>
+            </div>
+            
+            <div class="deals-section">
+                <div class="deals-header">
+                    <div class="deals-title">
+                        <h2>Today's Deals</h2>
+                        <div class="deal-timer">
+                            <i class="fas fa-clock"></i>
+                            <span id="dealTimerPage">23:58:12</span>
+                        </div>
+                    </div>
+                    <div class="deals-filter">
+                        <select class="form-control" style="width: auto; display: inline-block;">
+                            <option>Sort by: Recommended</option>
+                            <option>Sort by: Discount %</option>
+                            <option>Sort by: Price Low to High</option>
+                            <option>Sort by: Price High to Low</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="deals-grid" id="allDeals">
+                    <!-- All deals will be dynamically loaded -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Page -->
+    <div id="products" class="page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a onclick="showPage('home')">Home</a>
+                <span>></span>
+                <a>All Products</a>
+            </div>
+            <h2 class="section-title">All Products</h2>
+            <div class="products-grid" id="allProducts">
+                <!-- All products will be dynamically loaded -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Service Page -->
+    <div id="customer-service" class="page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a onclick="showPage('home')">Home</a>
+                <span>></span>
+                <a>Customer Service</a>
+            </div>
+            
+            <h2 class="section-title">Customer Service</h2>
+            
+            <div class="support-options">
+                <div class="support-card">
+                    <h3><i class="fas fa-question-circle"></i> FAQs</h3>
+                    <p>Find answers to commonly asked questions about orders, shipping, returns, and more.</p>
+                    <button class="btn btn-primary" style="margin-top: 15px;" onclick="toggleFaq(0)">View FAQs</button>
+                </div>
+                
+                <div class="support-card">
+                    <h3><i class="fas fa-shipping-fast"></i> Track Your Order</h3>
+                    <p>Check the status of your order with your order ID and email address.</p>
+                    <div class="form-group" style="margin-top: 15px;">
+                        <input type="text" class="form-control" placeholder="Order ID">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-control" placeholder="Email Address">
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="showNotification('Tracking information would appear here')">Track Order</button>
+                </div>
+                
+                <div class="support-card">
+                    <h3><i class="fas fa-undo"></i> Returns & Refunds</h3>
+                    <p>Learn about our return policy and initiate a return for your recent purchase.</p>
+                    <button class="btn btn-primary" style="margin-top: 15px;" onclick="showNotification('Return process would start here')">Start a Return</button>
+                </div>
+            </div>
+            
+            <div class="faq-section">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                
+                <div class="faq-item" onclick="toggleFaq(0)">
+                    <div class="faq-question">
+                        <span>What is your return policy?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We offer a 30-day return policy for most items. Products must be in original condition with tags attached. Some items like electronics have specific return windows.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFaq(1)">
+                    <div class="faq-question">
+                        <span>How long does shipping take?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Standard shipping takes 3-5 business days. Express shipping is available for 1-2 business days. Delivery times may vary based on your location.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFaq(2)">
+                    <div class="faq-question">
+                        <span>Do you offer international shipping?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we ship to over 50 countries worldwide. International shipping costs and delivery times vary by destination.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFaq(3)">
+                    <div class="faq-question">
+                        <span>How can I contact customer service?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You can reach us by phone at 1-800-ELITECART, by email at support@elitecart.com, or through our live chat service available during business hours.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-info">
+                <h2 class="section-title">Contact Us</h2>
+                <p>Our customer service team is available to help with any questions or concerns.</p>
+                
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <i class="fas fa-phone"></i>
+                        <h4>Phone Support</h4>
+                        <p>1-800-ELITECART</p>
+                        <p>Available 24/7</p>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <i class="fas fa-envelope"></i>
+                        <h4>Email Support</h4>
+                        <p>support@elitecart.com</p>
+                        <p>Response within 24 hours</p>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <i class="fas fa-comments"></i>
+                        <h4>Live Chat</h4>
+                        <p>Available 9AM-9PM EST</p>
+                        <p>Instant help from our team</p>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h4>Visit Us</h4>
+                        <p>123 Commerce Street</p>
+                        <p>New York, NY 10001</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Page -->
+    <div id="cart-page" class="page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a onclick="showPage('home')">Home</a>
+                <span>></span>
+                <a>Shopping Cart</a>
+            </div>
+            <h2 class="section-title">Shopping Cart</h2>
+            <div class="cart-content">
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be dynamically loaded -->
+                </div>
+                <div class="cart-summary">
+                    <div class="summary-card">
+                        <h3>Order Summary</h3>
+                        <div class="summary-row">
+                            <span>Subtotal (<span id="cartItemCount">0</span> items)</span>
+                            <span>$<span id="subtotal">0.00</span></span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping</span>
+                            <span>$<span id="shipping">0.00</span></span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tax</span>
+                            <span>$<span id="tax">0.00</span></span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span>$<span id="total">0.00</span></span>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 20px; padding: 15px;">Proceed to Checkout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Get to Know Us</h3>
+                    <ul>
+                        <li><a><i class="fas fa-info-circle"></i> About Us</a></li>
+                        <li><a><i class="fas fa-briefcase"></i> Careers</a></li>
+                        <li><a><i class="fas fa-newspaper"></i> Press Releases</a></li>
+                        <li><a><i class="fas fa-flask"></i> EliteCart Science</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect with Us</h3>
+                    <ul>
+                        <li><a><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a><i class="fab fa-instagram"></i> Instagram</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Make Money with Us</h3>
+                    <ul>
+                        <li><a><i class="fas fa-store"></i> Sell on EliteCart</a></li>
+                        <li><a><i class="fas fa-link"></i> Become an Affiliate</a></li>
+                        <li><a><i class="fas fa-ad"></i> Advertise Your Products</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Let Us Help You</h3>
+                    <ul>
+                        <li><a><i class="fas fa-user-circle"></i> Your Account</a></li>
+                        <li><a><i class="fas fa-undo"></i> Returns Centre</a></li>
+                        <li><a><i class="fas fa-shield-alt"></i> 100% Purchase Protection</a></li>
+                        <li><a><i class="fas fa-question-circle"></i> Help</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EliteCart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample product data with reliable images
+        const products = [
+            { 
+                id: 1, 
+                name: "Wireless Bluetooth Headphones", 
+                price: 99.99, 
+                originalPrice: 149.99,
+                category: "Electronics", 
+                rating: 4.5, 
+                reviews: 2348,
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "Premium wireless headphones with active noise cancellation and 30-hour battery life.",
+                isDeal: true,
+                discount: 33,
+                stock: 15
+            },
+            { 
+                id: 2, 
+                name: "Smart Fitness Watch", 
+                price: 199.99, 
+                originalPrice: 299.99,
+                category: "Electronics", 
+                rating: 4.3, 
+                reviews: 1892,
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "Advanced fitness tracker with heart rate monitoring, GPS, and smartphone connectivity.",
+                isDeal: true,
+                discount: 33,
+                stock: 8
+            },
+            { 
+                id: 3, 
+                name: "Premium Running Shoes", 
+                price: 79.99, 
+                originalPrice: 119.99,
+                category: "Fashion", 
+                rating: 4.7, 
+                reviews: 3120,
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "High-performance running shoes with advanced cushioning and breathable design.",
+                isDeal: true,
+                discount: 33,
+                stock: 22
+            },
+            { 
+                id: 4, 
+                name: "Professional Backpack", 
+                price: 49.99, 
+                originalPrice: 79.99,
+                category: "Fashion", 
+                rating: 4.2, 
+                reviews: 956,
+                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "Durable and spacious backpack with laptop compartment and multiple pockets.",
+                isDeal: true,
+                discount: 38,
+                stock: 12
+            },
+            { 
+                id: 5, 
+                name: "Portable Bluetooth Speaker", 
+                price: 69.99, 
+                category: "Electronics", 
+                rating: 4.0, 
+                reviews: 1423,
+                image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "Compact Bluetooth speaker with impressive sound quality and 12-hour battery."
+            },
+            { 
+                id: 6, 
+                name: "Advanced Fitness Tracker", 
+                price: 89.99, 
+                category: "Electronics", 
+                rating: 4.4, 
+                reviews: 2105,
+                image: "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "Feature-rich fitness tracker with heart rate monitoring and sleep tracking."
+            },
+            { 
+                id: 7, 
+                name: "Wireless Gaming Mouse", 
+                price: 59.99, 
+                originalPrice: 89.99,
+                category: "Electronics", 
+                rating: 4.6, 
+                reviews: 1789,
+                image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "High-precision wireless gaming mouse with customizable RGB lighting.",
+                isDeal: true,
+                discount: 33,
+                stock: 18
+            },
+            { 
+                id: 8, 
+                name: "Premium Laptop Sleeve", 
+                price: 29.99, 
+                category: "Accessories", 
+                rating: 4.1, 
+                reviews: 634,
+                image: "https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "Sleek and protective laptop sleeve with water-resistant material."
+            },
+            { 
+                id: 9, 
+                name: "Smartphone Camera Lens Kit", 
+                price: 39.99, 
+                originalPrice: 59.99,
+                category: "Electronics", 
+                rating: 4.2, 
+                reviews: 875,
+                image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "Professional camera lens kit for smartphones with wide-angle and macro lenses.",
+                isDeal: true,
+                discount: 33,
+                stock: 7
+            },
+            { 
+                id: 10, 
+                name: "Ergonomic Office Chair", 
+                price: 249.99, 
+                originalPrice: 349.99,
+                category: "Furniture", 
+                rating: 4.5, 
+                reviews: 1420,
+                image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "Comfortable ergonomic office chair with lumbar support and adjustable height.",
+                isDeal: true,
+                discount: 29,
+                stock: 9
+            },
+            { 
+                id: 11, 
+                name: "4K Ultra HD Smart TV", 
+                price: 599.99, 
+                originalPrice: 799.99,
+                category: "Electronics", 
+                rating: 4.7, 
+                reviews: 3210,
+                image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "55-inch 4K Ultra HD Smart TV with HDR and built-in streaming apps.",
+                isDeal: true,
+                discount: 25,
+                stock: 5
+            },
+            { 
+                id: 12, 
+                name: "Wireless Charging Pad", 
+                price: 24.99, 
+                originalPrice: 39.99,
+                category: "Electronics", 
+                rating: 4.0, 
+                reviews: 956,
+                image: "https://images.unsplash.com/photo-1609592810793-abeb6c64b5c6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "Fast wireless charging pad compatible with all Qi-enabled devices.",
+                isDeal: true,
+                discount: 38,
+                stock: 14
+            },
+            { 
+                id: 13, 
+                name: "Gaming Keyboard RGB", 
+                price: 89.99, 
+                category: "Electronics", 
+                rating: 4.4, 
+                reviews: 1123,
+                image: "https://images.unsplash.com/photo-1541140532154-b024d705b90a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "Mechanical gaming keyboard with RGB lighting and programmable keys."
+            },
+            { 
+                id: 14, 
+                name: "Noise Cancelling Earbuds", 
+                price: 129.99, 
+                category: "Electronics", 
+                rating: 4.6, 
+                reviews: 2156,
+                image: "https://images.unsplash.com/photo-1590658165737-15a047b8b5e8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "True wireless earbuds with active noise cancellation and 24-hour battery."
+            },
+            { 
+                id: 15, 
+                name: "Stainless Steel Water Bottle", 
+                price: 24.99, 
+                category: "Home", 
+                rating: 4.3, 
+                reviews: 876,
+                image: "https://images.unsplash.com/photo-1523362628745-0c100150b504?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "Insulated stainless steel water bottle that keeps drinks cold for 24 hours."
+            },
+            { 
+                id: 16, 
+                name: "Yoga Mat Premium", 
+                price: 39.99, 
+                category: "Fitness", 
+                rating: 4.5, 
+                reviews: 654,
+                image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "Non-slip yoga mat with excellent cushioning for all types of exercises."
+            }
+        ];
+
+        // Application state
+        let cart = [];
+        let currentUser = null;
+
+        // DOM Content Loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProducts();
+            loadDeals();
+            updateCartUI();
+            startDealTimer();
+        });
+
+        // Navigation functions
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Load products
+        function loadProducts() {
+            const featuredProductsGrid = document.getElementById('featuredProducts');
+            const allProductsGrid = document.getElementById('allProducts');
+            
+            // Featured products (first 6)
+            featuredProductsGrid.innerHTML = products.slice(0, 6).map(product => createProductCard(product)).join('');
+            
+            // All products
+            allProductsGrid.innerHTML = products.map(product => createProductCard(product)).join('');
+        }
+
+        // Load deals
+        function loadDeals() {
+            const homeDealsGrid = document.getElementById('homeDeals');
+            const allDealsGrid = document.getElementById('allDeals');
+            
+            // Filter deals
+            const deals = products.filter(product => product.isDeal);
+            
+            // Home deals (first 4)
+            homeDealsGrid.innerHTML = deals.slice(0, 4).map(product => createDealCard(product)).join('');
+            
+            // All deals
+            allDealsGrid.innerHTML = deals.map(product => createDealCard(product)).join('');
+        }
+
+        // Create product card HTML
+        function createProductCard(product) {
+            return `
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" onerror="this.src='https://via.placeholder.com/300x200/1e293b/cbd5e1?text=Product+Image'">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <div class="product-rating">
+                            ${generateStars(product.rating)}
+                            <span>${product.rating} (${product.reviews})</span>
+                        </div>
+                        <div class="product-price">$${product.price}</div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary" onclick="addToCart(${product.id})">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-secondary" onclick="addToWishlist(${product.id})">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Create deal card HTML
+        function createDealCard(product) {
+            const progressPercentage = Math.min(100, (100 - (product.stock / 25) * 100));
+            
+            return `
+                <div class="deal-card">
+                    <div class="deal-badge">${product.discount}% OFF</div>
+                    <div class="deal-image">
+                        <img src="${product.image}" alt="${product.name}" onerror="this.src='https://via.placeholder.com/300x200/1e293b/cbd5e1?text=Deal+Product'">
+                    </div>
+                    <div class="deal-info">
+                        <h3 class="deal-title">${product.name}</h3>
+                        <div class="deal-rating">
+                            ${generateStars(product.rating)}
+                            <span>${product.rating} (${product.reviews})</span>
+                        </div>
+                        <div class="deal-price">
+                            <span class="current-price">$${product.price}</span>
+                            <span class="original-price">$${product.originalPrice}</span>
+                            <span class="discount">Save ${product.discount}%</span>
+                        </div>
+                        <div class="deal-progress">
+                            <div class="progress-text">
+                                <span>Limited time deal</span>
+                                <span>${product.stock} left</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${progressPercentage}%"></div>
+                            </div>
+                        </div>
+                        <div class="deal-actions">
+                            <button class="btn btn-deal" onclick="addToCart(${product.id})">
+                                <i class="fas fa-bolt"></i> Buy Now
+                            </button>
+                            <button class="btn btn-secondary" onclick="addToWishlist(${product.id})">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Generate star rating
+        function generateStars(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const halfStar = rating % 1 >= 0.5;
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star"></i>';
+            }
+            
+            if (halfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            }
+            
+            const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star"></i>';
+            }
+            
+            return stars;
+        }
+
+        // Deal timer
+        function startDealTimer() {
+            let time = 24 * 60 * 60; // 24 hours in seconds
+            
+            function updateTimer() {
+                const hours = Math.floor(time / 3600);
+                const minutes = Math.floor((time % 3600) / 60);
+                const seconds = time % 60;
+                
+                const timerString = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                document.getElementById('dealTimer').textContent = timerString;
+                document.getElementById('dealTimerPage').textContent = timerString;
+                
+                time--;
+                
+                if (time < 0) {
+                    time = 24 * 60 * 60; // Reset to 24 hours
+                }
+            }
+            
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        }
+
+        // Cart functionality
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                const existingItem = cart.find(item => item.id === productId);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        id: product.id,
+                        name: product.name,
+                        price: product.price,
+                        image: product.image,
+                        quantity: 1
+                    });
+                }
+                
+                updateCartUI();
+                showNotification(`${product.name} added to cart`);
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const cartItemCount = document.getElementById('cartItemCount');
+            const subtotalElement = document.getElementById('subtotal');
+            const shippingElement = document.getElementById('shipping');
+            const taxElement = document.getElementById('tax');
+            const totalElement = document.getElementById('total');
+            
+            // Update cart count
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            cartItemCount.textContent = totalItems;
+            
+            // Update cart items
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p>Your cart is empty</p>';
+            } else {
+                cartItemsContainer.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/120x120/1e293b/cbd5e1?text=Product'">
+                        </div>
+                        <div class="cart-item-details">
+                            <h3 class="cart-item-title">${item.name}</h3>
+                            <div class="cart-item-price">$${item.price}</div>
+                            <div class="cart-item-actions">
+                                <div class="quantity-control">
+                                    <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                                    <input type="text" class="quantity-input" value="${item.quantity}" readonly>
+                                    <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                                </div>
+                                <button class="btn btn-secondary" onclick="removeFromCart(${item.id})">
+                                    <i class="fas fa-trash"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // Update totals
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = subtotal > 0 ? 9.99 : 0;
+            const tax = subtotal * 0.08;
+            const total = subtotal + shipping + tax;
+            
+            subtotalElement.textContent = subtotal.toFixed(2);
+            shippingElement.textContent = shipping.toFixed(2);
+            taxElement.textContent = tax.toFixed(2);
+            totalElement.textContent = total.toFixed(2);
+        }
+
+        function updateQuantity(productId, newQuantity) {
+            if (newQuantity < 1) {
+                removeFromCart(productId);
+                return;
+            }
+            
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity = newQuantity;
+                updateCartUI();
+            }
+        }
+
+        // Wishlist functionality
+        function addToWishlist(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                showNotification(`${product.name} added to wishlist`);
+            }
+        }
+
+        // Customer Service FAQ functionality
+        function toggleFaq(index) {
+            const faqItems = document.querySelectorAll('.faq-item');
+            const clickedItem = faqItems[index];
+            
+            // Close all other FAQs
+            faqItems.forEach(item => {
+                if (item !== clickedItem) {
+                    item.classList.remove('active');
+                }
+            });
+            
+            // Toggle the clicked FAQ
+            clickedItem.classList.toggle('active');
+        }
+
+        // Notification function
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background-color: var(--accent);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 8px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 3000;
+                animation: slideIn 0.3s, slideOut 0.3s 2.7s;
+                max-width: 300px;
+            `;
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                if (document.body.contains(notification)) {
+                    document.body.removeChild(notification);
+                }
+            }, 3000);
+        }
+
+        // Add CSS for notification animation and cart styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+            
+            .cart-content {
+                display: grid;
+                grid-template-columns: 2fr 1fr;
+                gap: 30px;
+            }
+            
+            .cart-item {
+                display: flex;
+                background-color: var(--card-bg);
+                border-radius: 10px;
+                padding: 20px;
+                margin-bottom: 20px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            }
+            
+            .cart-item-image {
+                width: 120px;
+                height: 120px;
+                background-color: #2d3748;
+                border-radius: 8px;
+                margin-right: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+            }
+            
+            .cart-item-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            
+            .cart-item-details {
+                flex-grow: 1;
+            }
+            
+            .cart-item-title {
+                font-size: 1.2rem;
+                margin-bottom: 10px;
+            }
+            
+            .cart-item-price {
+                font-size: 1.3rem;
+                font-weight: bold;
+                color: var(--accent);
+                margin-bottom: 15px;
+            }
+            
+            .cart-item-actions {
+                display: flex;
+                align-items: center;
+            }
+            
+            .quantity-control {
+                display: flex;
+                align-items: center;
+                margin-right: 20px;
+            }
+            
+            .quantity-btn {
+                width: 36px;
+                height: 36px;
+                background-color: var(--secondary);
+                border: none;
+                border-radius: 6px;
+                color: var(--text);
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .quantity-input {
+                width: 50px;
+                height: 36px;
+                text-align: center;
+                background-color: var(--secondary);
+                border: 1px solid var(--border);
+                border-radius: 6px;
+                color: var(--text);
+                margin: 0 8px;
+            }
+            
+            .cart-summary {
+                background-color: var(--card-bg);
+                border-radius: 10px;
+                padding: 25px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+                position: sticky;
+                top: 100px;
+                height: fit-content;
+            }
+            
+            .summary-card h3 {
+                margin-bottom: 20px;
+                font-size: 1.4rem;
+            }
+            
+            .summary-row {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 15px;
+                padding-bottom: 15px;
+                border-bottom: 1px solid var(--border);
+            }
+            
+            .summary-row.total {
+                font-size: 1.3rem;
+                font-weight: bold;
+                border-bottom: none;
+                margin-top: 10px;
+            }
+            
+            @media (max-width: 768px) {
+                .cart-content {
+                    grid-template-columns: 1fr;
+                }
+                
+                .cart-item {
+                    flex-direction: column;
+                }
+                
+                .cart-item-image {
+                    width: 100%;
+                    height: 200px;
+                    margin-right: 0;
+                    margin-bottom: 15px;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
